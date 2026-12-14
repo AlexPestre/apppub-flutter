@@ -1,14 +1,10 @@
 /// SDK AppPub pour Flutter.
 ///
 /// ```dart
-/// await AppPub.configure(const AppPubConfig(
-///   sdkKey: 'ap_…',
-///   appId: 'rE7LNg…',
-///   restApiKey: '…',
-/// ));
+/// await AppPub.start('ap_…');            // une ligne, au démarrage
 ///
 /// // dans l'interface
-/// const AdBanner(placement: 'home_bottom')
+/// const AdBanner(placement: 'home')
 /// ```
 library;
 
@@ -32,15 +28,34 @@ abstract final class AppPub {
   /// Instance bas niveau, pour un rendu personnalisé ou les tests.
   static AppPubCore get instance => sharedAppPubCore;
 
-  /// Initialise le SDK. À appeler une fois, au démarrage de l'application,
-  /// avant d'afficher une bannière.
+  /// Démarre AppPub en une ligne, au lancement de l'application.
+  ///
+  /// ```dart
+  /// void main() async {
+  ///   WidgetsFlutterBinding.ensureInitialized();
+  ///   await AppPub.start('ap_…');
+  ///   runApp(const MonApp());
+  /// }
+  /// ```
+  ///
+  /// La clé SDK se trouve sur apppub.fr, dans la fiche de l'application.
+  /// [userId] sert au parrainage (facultatif), [appVersion] au ciblage par
+  /// version (facultatif), [debug] affiche les échanges dans la console.
+  static Future<void> start(
+    String sdkKey, {
+    String? userId,
+    String? appVersion,
+    bool debug = false,
+  }) =>
+      configure(AppPubConfig(sdkKey: sdkKey, externalUserId: userId, appVersion: appVersion, debug: debug));
+
+  /// Initialise le SDK avec tous les réglages. Pour la plupart des apps,
+  /// [start] suffit. À appeler une fois, avant d'afficher une bannière.
   ///
   /// ```dart
   /// WidgetsFlutterBinding.ensureInitialized();
   /// await AppPub.configure(AppPubConfig(
   ///   sdkKey: 'ap_…',
-  ///   appId: 'rE7LNg…',
-  ///   restApiKey: '…',
   ///   appVersion: '2.1.0',
   ///   country: 'FR',
   ///   language: 'fr-FR',

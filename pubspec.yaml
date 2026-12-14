@@ -2,7 +2,7 @@ name: apppub
 description: >-
   SDK AppPub pour Flutter : affiche une bannière publicitaire AppPub et injecte
   le code de parrainage de l'utilisateur dans le lien de destination.
-version: 0.2.0
+version: 0.3.0
 publish_to: none
 
 environment:

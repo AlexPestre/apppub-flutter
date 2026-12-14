@@ -5,7 +5,7 @@ import 'storage.dart';
 import 'types.dart';
 
 /// Version du SDK, envoyée au serveur avec chaque demande de bannière.
-const String sdkVersion = '0.2.0';
+const String sdkVersion = '0.3.0';
 
 /// Instance partagée, utilisée par la façade `AppPub` et par défaut par `AdBanner`.
 final AppPubCore sharedAppPubCore = AppPubCore();

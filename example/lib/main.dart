@@ -4,17 +4,8 @@ import 'package:flutter/material.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Valeurs de l'espace AppPub (https://apppub.fr) → Mes apps → Intégration.
-  // Aucune n'est un secret : elles sont conçues pour vivre dans un binaire mobile.
-  await AppPub.configure(const AppPubConfig(
-    sdkKey: 'ap_REMPLACER',
-    appId: 'REMPLACER_APP_ID',
-    restApiKey: 'REMPLACER_REST_KEY',
-    appVersion: '1.0.0',
-    country: 'FR',
-    language: 'fr-FR',
-    debug: true,
-  ));
+  // Clé SDK : apppub.fr → Mes apps → votre application. Ce n'est pas un secret.
+  await AppPub.start('ap_REMPLACER', appVersion: '1.0.0', debug: true);
 
   runApp(const ExampleApp());
 }

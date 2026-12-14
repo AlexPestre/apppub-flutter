@@ -18,8 +18,8 @@ enum AppPubPlatform {
 class AppPubConfig {
   const AppPubConfig({
     required this.sdkKey,
-    required this.appId,
-    required this.restApiKey,
+    this.appId = defaultAppId,
+    this.restApiKey = defaultRestApiKey,
     this.serverUrl = defaultServerUrl,
     this.externalUserId,
     this.referralCode,
@@ -37,13 +37,20 @@ class AppPubConfig {
   /// d'hébergeur, seule la destination du relais change.
   static const String defaultServerUrl = 'https://api.apppub.fr';
 
+  /// App ID de la régie AppPub. Public, commun à toutes les applications.
+  static const String defaultAppId = 'rE7LNgVNZvT3LBrAbRNjRbTTVEFbxy65ErlvS8Qw';
+
+  /// Clé REST publique de la régie AppPub, commune à toutes les applications.
+  /// Ce n'est pas un secret : elle est faite pour vivre dans un binaire.
+  static const String defaultRestApiKey = 'q66FVNcYHdHiW6o2eJ8aQgOPkg09WI1NdzGMEXAy';
+
   /// Clé publique de l'application éditeur, créée dans l'espace AppPub.
   final String sdkKey;
 
-  /// App ID Back4App de l'application AppPub.
+  /// App ID de la régie. Par défaut [defaultAppId] : inutile de le fournir.
   final String appId;
 
-  /// REST API key Back4App de l'application AppPub.
+  /// Clé REST de la régie. Par défaut [defaultRestApiKey] : inutile de la fournir.
   final String restApiKey;
 
   /// Adresse du serveur. Par défaut le relais `https://api.apppub.fr`.

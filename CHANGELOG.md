@@ -1,3 +1,12 @@
+## 0.3.0
+
+Installation simplifiée :
+
+- `AppPub.start('ap_…')` : démarrage en une ligne, seule la clé SDK est demandée ;
+- l'App ID et la clé REST de la régie sont intégrés au SDK (valeurs publiques) ;
+  `AppPubConfig` les accepte encore, les applications existantes n'ont rien à changer ;
+- tutoriel pas à pas : `TUTORIEL.md`.
+
 ## 0.2.0
 
 Première version Flutter, alignée sur les SDK React Native et Swift 0.2.0 :
