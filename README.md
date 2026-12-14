@@ -10,103 +10,38 @@ Fonctionne sur iOS, Android et le web.
 
 ---
 
-## Installation
+## Démarrage rapide
 
-Le paquet n'est pas publié sur pub.dev. On l'ajoute depuis le dossier du projet AppPub :
-
-```yaml
-# pubspec.yaml de votre application
-dependencies:
-  apppub:
-    path: ../AppPub/sdk/flutter/apppub   # à adapter
-```
-
-Ou depuis un dépôt Git privé :
+**Première installation ? Suivez le [tutoriel pas à pas](TUTORIEL.md) (5 minutes).**
 
 ```yaml
+# pubspec.yaml
 dependencies:
   apppub:
     git:
-      url: git@github.com:votre-compte/apppub.git
-      path: sdk/flutter/apppub
+      url: https://github.com/AlexPestre/apppub-flutter
+      ref: v0.3.0
 ```
-
-Puis `flutter pub get`.
-
-Dépendances tirées automatiquement : `http`, `shared_preferences` (persistance
-de l'identifiant de terminal et du code de parrainage) et `url_launcher`
-(ouverture du lien au clic).
-
-### Ouverture des liens (url_launcher)
-
-- **iOS** : rien à faire pour les liens `https`.
-- **Android 11 et plus** : déclarer la consultation des navigateurs dans
-  `android/app/src/main/AndroidManifest.xml`, au même niveau que `<application>` :
-
-```xml
-<queries>
-  <intent>
-    <action android:name="android.intent.action.VIEW" />
-    <data android:scheme="https" />
-  </intent>
-</queries>
-```
-
----
-
-## Configuration
-
-Une fois, au démarrage de l'application.
 
 ```dart
 import 'package:apppub/apppub.dart';
-import 'package:flutter/widgets.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await AppPub.configure(const AppPubConfig(
-    sdkKey: 'ap_…',          // espace AppPub → Mes apps → Intégration
-    appId: 'rE7LNg…',        // App ID Back4App de l'application AppPub
-    restApiKey: '…',         // REST API key Back4App
-    appVersion: '2.1.0',     // ciblage par version
-    country: 'FR',
-    language: 'fr-FR',
-  ));
-
+  await AppPub.start('ap_…');           // clé de la fiche de l'app sur apppub.fr
   runApp(const MonApp());
 }
+
+// Là où la bannière doit apparaître
+const AdBanner(placement: 'home_bottom')
 ```
 
-Aucune de ces valeurs n'est un secret : le `sdkKey` et la REST API key sont
-conçus pour vivre dans un binaire mobile. Toute la logique sensible — sélection
-de campagne, budget, facturation — reste côté serveur.
-
-**Serveur : le relais `https://api.apppub.fr`, utilisé par défaut.** Ne mettez
-jamais l'adresse de Back4App en dur : le jour où le backend change d'hébergeur,
-seule la destination du relais change, et les versions déjà publiées de
-l'application continuent de fonctionner. `serverUrl` ne sert qu'aux tests.
-
-| Option | Défaut | Rôle |
-|---|---|---|
-| `externalUserId` | — | identifiant utilisateur, doit correspondre au referrerId ReferralKit |
-| `referralCode` | — | code de parrainage connu au démarrage |
-| `programKey` | — | étiquette de reporting partagée avec ReferralKit |
-| `batchImpressions` | `true` | confirmation d'affichage groupée avec la bannière suivante |
-| `impressionFlushDelay` | 90 s | envoi des confirmations en attente sans nouvelle bannière |
-| `timeout` | 5 s | délai des appels réseau |
-| `debug` | `false` | journal des appels dans la console |
-
-### Une requête par bannière
-
-La confirmation d'affichage accompagne la demande de bannière suivante au lieu
-de partir seule : une requête serveur par bannière au lieu de deux. Les
-confirmations en attente partent seules quand l'app passe en arrière-plan (le
-widget `AdBanner` s'en charge), au bout de 90 secondes, ou dès que 10 sont en
-attente. `AppPub.flushImpressions()` force l'envoi.
+Seule la clé SDK est demandée : le relais `https://api.apppub.fr`, l'App ID et
+la clé REST de la régie sont intégrés au SDK. `AppPub.configure(AppPubConfig(…))`
+reste disponible pour les réglages avancés, et les apps configurées avant la 0.3
+n'ont rien à changer.
 
 ---
-
 ## Affichage d'une bannière
 
 ```dart
