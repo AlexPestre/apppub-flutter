@@ -1,0 +1,22 @@
+name: apppub
+description: >-
+  SDK AppPub pour Flutter : affiche une bannière publicitaire AppPub et injecte
+  le code de parrainage de l'utilisateur dans le lien de destination.
+version: 0.2.0
+publish_to: none
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.2.0
+  url_launcher: ^6.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

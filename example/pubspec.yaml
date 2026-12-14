@@ -1,0 +1,13 @@
+name: apppub_example
+description: Exemple d'intégration du SDK AppPub.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  apppub:
+    path: ../
